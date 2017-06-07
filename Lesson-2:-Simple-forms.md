@@ -34,7 +34,7 @@ This example illustrates how to create a form in Links and how to handle form su
 * HTML forms with submission handled by asynchronous calls
 * formlets, a higher-level abstraction for forms that allows for validation
 
-This lesson is about the first approach, which is simplest and probably most familiar from other HTML or web programming settings.  The form is defined in the mainPage function.  This function creates a page that contains a submittable form.  This is done largely as in ordinary HTML using the `<form>` tag to delimit the form,  `<input>` tags to describe the form inputs, and the `<button>` tag to define a submission button.
+This lesson is about the first approach, which is simplest and probably most familiar from other HTML or web programming settings.  The form is defined in the `mainPage` function.  This function creates a page that contains a submittable form.  This is done largely as in ordinary HTML using the `<form>` tag to delimit the form,  `<input>` tags to describe the form inputs, and the `<button>` tag to define a submission button.
 
 There are also some important differences.  In Links, there are special attributes that should be used with forms, so that Links can recognize and bind input values to Links variables, and likewise to give Links code that should be executed when the form is submitted.  Consider the following lines:
 ```
@@ -49,3 +49,13 @@ The `<form>` tag includes an attribute `l:action` whose value is a piece of Link
 The code in the `l:action` field is, in this case, a call to a function `handleForm` that constructs the page resulting from submitting the form.  This code can refer to the variables `s` and `i` introduced in the form using `l:name`.  Since they are both strings, we need to convert the integer parameter to an actual integer (this will fail if the submitted string doesn't parse to an integer).  
 
 The `handleForm` function simply constructs a new page that shows the submitted string and integer values.  Both need to be coerced to XML strings using `stringToXml` or `intToXml`.
+
+# Exercises
+
+1. What happens if you leave off the `l:` prefix of the `name` attribute?  Is the error message you get enlightening?
+
+2. What happens if you leave off the `l:` prefix of the `action` attribute?  Is the error message you get enlightening?
+
+3.  What happens if you leave off the curly braces in the `l:action` attribute value `"{handleForm(s,stringToInt(i))}"`?
+
+4.  What happens if you return something other than a page from the `l:action` attribute value?  For example, change to `{(s,i)}`?
