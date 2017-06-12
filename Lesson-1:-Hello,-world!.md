@@ -24,6 +24,14 @@ The body of the function defines the return value.  In Links, the body of a func
 
 The `serveThis(mainPage)` function call starts the Links web server and tells it to respond to any requests with the main page.
 
+To run this example, type the following (from within directory 1_hello):
+
+```
+$ linx hello.links
+```
+
+The command should not return.  If you followed the VM configuration instructions, you should be able to visit the web page at `http://localhost:8081` from outside the VM.
+
 # Exercises
 
 1. Change the program by modifying the content of the HTML body, or adding content (such as a page title) under the `<head>` tag.  Does this work?  What happens if you add HTML with unbalanced tags, e.g. `<p> test <b> bold </p>`?
