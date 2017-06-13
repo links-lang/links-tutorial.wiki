@@ -11,7 +11,7 @@ fun handleForm(s,i) {
     </html>
 }
 
-fun mainPage () {
+fun mainPage (_,_) {
   page 
     <html>
     <body>
@@ -26,7 +26,12 @@ fun mainPage () {
 }
 
 
-serveThis(mainPage)
+fun main () {
+  addRoute("",mainPage);
+  servePages()
+}
+
+main()
 ```
 
 This example illustrates how to create a form in Links and how to handle form submission.  There are several ways to do this in Links:
