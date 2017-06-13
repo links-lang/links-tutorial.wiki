@@ -13,7 +13,12 @@ fun mainPage () {
     </html>
 }
 
-serveThis(mainPage)
+fun main () {
+  addRoute("",mainPage);
+  servePages()
+}
+
+main()
 ```
 
 This is a tiny bit more complicated than you might expect.  Let's go through the main components of the program:
@@ -22,7 +27,7 @@ The `mainPage` function defines what to do to render the main page of the progra
 
 The body of the function defines the return value.  In Links, the body of a function is evaluated to a value, which is returned.  In this case, the return value is a *page*, defined using the `page` keyword.  Pages can be defined using XML literals; for example, here we write `<html>` and `<body>` tags, then `<h1>Hello world!</h1>`, then the appropriate closing tags.  The difference between a page and an XML value is that a page has additional structure needed for Links to render the page as the result of a web request (for example to handle any forms embedded in the page).  
 
-The `serveThis(mainPage)` function call starts the Links web server and tells it to respond to any requests with the main page.
+The `main` function calls `addRoute` to install the `mainPage` handler as the default response to any HTTP request, and `startServer()` starts the Links web server.
 
 To run this example, type the following (from within directory 1_hello):
 
@@ -38,9 +43,9 @@ The command should not return.  If you followed the VM configuration instruction
 
 _In Links, HTML or XML literals have to have balanced tags, even in cases where HTML would infer a closing tag._
 
-2.  If you are familiar with HTML forms, what happens if you include an HTML form in the page?  
+2.  In Links, there is a difference between a `page` (which is a legitimate response to an HTTP request) and plain XML.  What happens if you omit the keyword `page` from `mainPage`?
 
-_Plain HTML forms are allowed, but Links has special features to handle form submission within a single program, described in the next lesson._
+_This results in a type error, since the second argument of `addRoute` should be a function that returns a `Page`, not `Xml`._
 
 3. If you are familiar with CSS or JavaScript, what happens if you include a `<style>` or `<script>` tag in the page content? 
 
