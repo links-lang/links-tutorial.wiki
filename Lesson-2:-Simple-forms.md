@@ -35,8 +35,8 @@ main()
 ```
 
 This example illustrates how to create a form in Links and how to handle form submission.  There are several ways to do this in Links:
-* HTML forms with submission handled by POST actions
-* HTML forms with submission handled by asynchronous calls
+* HTML forms with submission handled by POSTing the form response to the server
+* HTML forms with submission handled by client-side (JavaScript) code
 * formlets, a higher-level abstraction for forms that allows for validation
 
 This lesson is about the first approach, which is simplest and probably most familiar from other HTML or web programming settings.  The form is defined in the `mainPage` function.  This function creates a page that contains a submittable form.  This is done largely as in ordinary HTML using the `<form>` tag to delimit the form,  `<input>` tags to describe the form inputs, and the `<button>` tag to define a submission button.
