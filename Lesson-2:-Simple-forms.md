@@ -64,3 +64,5 @@ The `handleForm` function simply constructs a new page that shows the submitted 
 3.  What happens if you leave off the curly braces in the `l:action` attribute value `"{handleForm(s,stringToInt(i))}"`?
 
 4.  What happens if you return something other than a page from the `l:action` attribute value?  For example, change to `{(s,i)}`?
+
+5.  Experiment with including other standard HTML form elements such as `textarea`, `radio`, `checkbox`.
