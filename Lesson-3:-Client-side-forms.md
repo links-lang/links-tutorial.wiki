@@ -9,7 +9,7 @@ fun handleForm(s,i) {
       getNodeById("result"))
 }
 
-fun mainPage () {
+fun mainPage (_,_) {
   page 
     <html>
     <body>
@@ -25,7 +25,12 @@ fun mainPage () {
 }
 
 
-serveThis(mainPage)
+fun main () {
+  addRoute("",mainPage);
+  servePages()
+}
+
+main()
 ```
 
 This example illustrates the second way to submit forms in Links.  The form defined in the `mainPage` function is similar to the form in the previous lesson, but with one difference: the `l:onsubmit` attribute is used instead of `l:action`.
