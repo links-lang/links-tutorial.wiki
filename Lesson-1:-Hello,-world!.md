@@ -4,7 +4,7 @@
 Let's start with the simplest possible program: one that just prints "Hello, world" (albeit on a Web page):
 
 ```
-fun mainPage () {
+fun mainPage (_,_) {
   page 
     <html>
     <body>
