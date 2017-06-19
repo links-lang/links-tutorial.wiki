@@ -70,11 +70,16 @@ You should then be able to run Links using the same configuration file you used 
 linx --config=config factorial.links
 ```
 
+## Overview 
 This program exercises (simple) database querying using Links's support for mapping comprehension syntax to queries.  (This capability is a form of "language-integrated query", analogous to Microsoft's LINQ).
 
-The main page is a simple form (constructed by function `request`) that accepts an integer, say 5.  On submission, the `response` function is called with the integer, and replaces the document content with the results of a database query that pulls in all of the rows where `i` is less than or equal to the number, as a table showing the `i` and `f` values.  This is done by the `lookupFactorials` function.
+The main page is a simple form (constructed by function `request`) that accepts an integer, say 5.  This form is a little more sophisticated than previous examples: it uses a second event, `l:onkeyup`, to validate the field contents and ensure that the text field can be parsed to an integer.  Setting this event handler means that after each key is pressed, the form will be reconstructed by calling `request` with the new text value; this causes the `if-then` conditional logic to be re-evaluated, which tests whether the field matches a regular expression for nonempty digit sequences (`s =~ /^[0-9]+/`).  If not, then the submit button is deactivated.
 
-Because it involves several new features, we'll go through this function line by line.  The first line creates a reference to the database `links`, and binds it to variable `db`.  (It is possible to refer to several databases from a single Links program, but writing a query that refers to tables in more than one database results in a run-time error.)
+On submission, the `response` function is called with the field value, and replaces the document content with the results of a database query that pulls in all of the rows where `i` is less than or equal to the number, as a table showing the `i` and `f` values.  This is done by the `lookupFactorials` function.
+
+## Queries
+
+Because it involves several new features relating to database connections and querying, we'll go through this function line by line.  The first line creates a reference to the database `links`, and binds it to variable `db`.  (It is possible to refer to several databases from a single Links program, but writing a query that refers to tables in more than one database results in a run-time error.)
 
 ```
  var db = database "links";
@@ -101,6 +106,8 @@ One important, but perhaps subtle, difference compared to the comprehension we u
 
 This query will generate a single SQL query.  Links can do many things that a SQL database cannot do, such as printing to the console, or evaluating a recursive function.  Using the `query` keyword means that Links will check that the code inside the braces `{...}` can be performed on the database; if this is not the case (for example due to printing or recursive function calls) then Links will raise a compile-time type error.  If the query keyword is omitted, then Links will do its best to turn comprehensions into queries, but may fail; that may mean that the query runs very inefficiently, for example by loading all of the data from a table into memory and running the query there.  In general, if you expect a part of the program to be performed on the database, enclose it with `query` so that Links will check this.
 
+## Client and server annotations
+
 The other new thing in this example is the annotations `client` and `server` in some of the function definitions. For example `response` has a `client` annotation and `lookupFactorials` has a `server` annotation.  These annotations tell Links that these functions should only be executed on the Web client (browser) or only on the server.  This is particularly important for database queries.  Queries should be run from the server only, because database and table references amount to database connections which will not be meaningful to the Web client.  Moreover, making these values available on the Web client can *leak* important information such as the username and password of the database user.
 
 # Exercises
@@ -108,3 +115,5 @@ The other new thing in this example is the annotations `client` and `server` in 
 1.  What happens if you add a `print` statement or call a recursive function in the middle of a query?  What happens if you do this after removing the `query{...}` surrounding the query code?
 
 2.  Modify the query to return just one row, the row matching the parameter `n`, or to return all rows whose factorial value is larger than `n`.
+
+3.  What happens if you submit a string such as `5xyz` that starts with a number but includes non-digits?  How might you change this behavior to rule this out?
