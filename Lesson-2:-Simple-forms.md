@@ -1,4 +1,4 @@
-# Lesson 2: Simple forms
+
 
 ```
 fun handleForm(s,i) {
