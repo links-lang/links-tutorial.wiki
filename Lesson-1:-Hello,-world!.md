@@ -4,7 +4,7 @@
 Let's start with the simplest possible program: one that just prints "Hello, world" (albeit on a Web page):
 
 ```
-fun mainPage (_,_) {
+fun mainPage (_) {
   page 
     <html>
     <body>
@@ -23,7 +23,7 @@ main()
 
 This is a tiny bit more complicated than you might expect.  Let's go through the main components of the program:
 
-The `mainPage` function defines what to do to render the main page of the program.  The keyword `fun` starts a function definition, and we write `()` to indicate that there are no arguments.  The body of the function is enclosed in curly braces.
+The `mainPage` function defines what to do to render the main page of the program.  The keyword `fun` starts a function definition, and we write `(_)` to indicate that there is one argument but that we don't care about its value. (The underscore `_` is a wildcard that can be used as a variable if we don't care about the variable's value.)  The body of the function is enclosed in curly braces.
 
 The body of the function defines the return value.  In Links, the body of a function is evaluated to a value, which is returned.  In this case, the return value is a *page*, defined using the `page` keyword.  Pages can be defined using XML literals; for example, here we write `<html>` and `<body>` tags, then `<h1>Hello world!</h1>`, then the appropriate closing tags.  The difference between a page and an XML value is that a page has additional structure needed for Links to render the page as the result of a web request (for example to handle any forms embedded in the page).  
 
