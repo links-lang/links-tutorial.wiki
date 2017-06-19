@@ -100,3 +100,5 @@ _Currently this results in gobbledegook if the page is visited or if add or remo
 4. If you're familiar with SQL constraints/keys, modify the SQL table definition to force the elements of the table to be unique.  What happens if you try to add duplicate entries?  How might one avoid this problem?
 
 _If a key constraint is added, then at most one row with a given name will be allowed.  Attempting to add such a duplicate todo list item will result in a Links run-time error.  This could be handled more smoothly by checking whether a todo list item already exists in the table before trying to add it.  Links doesn't currently provide a way to recover from such errors._
+
+5.  This version of the TODO list uses `l:action` to handle the form responses by POSTing to the server.  Some server communication is unavoidable because we need to get data from teh database, or update the database, but it should be possible to rewrite this program to use `l:onsubmit` to avoid completely rebuilding the page whenever the a button is clicked, using a similar approach to the client-side form in lesson 3.  Modify `todo_db.links` to work this way.
