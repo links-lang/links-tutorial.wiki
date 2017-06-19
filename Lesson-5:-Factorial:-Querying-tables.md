@@ -1,0 +1,108 @@
+```
+fun request(s) {
+  <html>
+   <body>
+    <h1>Please type a number</h1>
+     <form l:onsubmit="{response(t)}" l:onkeyup="{replaceDocument(request(t))}">
+      <input type="text" value="{s}" l:name="t"/>
+      {
+      if (s =~ /^[0-9]+/)
+       <input type="submit"/>
+      else
+       <input type="submit" disabled="disabled"/>
+      }
+     </form>
+    </body>
+  </html>
+}
+
+fun response(s) client {
+ var n = stringToInt(s);
+
+ replaceDocument(
+  <html>
+   <body>
+    <h1>Factorials up to {intToXml(n)}</h1>
+    <table><tbody>{
+     for ((i=i,f=f) <- lookupFactorials(n))
+      <tr>
+       <td>{intToXml(i)}</td>
+       <td>{stringToXml(f)}</td>
+      </tr>
+    }</tbody></table>
+   </body>
+  </html>
+ )
+}
+
+fun lookupFactorials(n) server {
+ var db = database "links";
+ var factorials = table "factorials" with (i : Int, f : String) from db;
+
+ query {
+   for (row <-- factorials)
+    where (row.i <= n)
+    orderby (row.i)
+     [(i=row.i, f=row.f)]
+ }
+}
+
+fun main() {
+  addRoute("", fun (_) { 
+    page
+      <#>{request("")}</#>
+  });
+  servePages()
+}
+
+main()
+```
+
+Before running this example, make sure that you are able to connect to a Postgres database using Links, by following (these instructions)[https://github.com/links-lang/links/wiki/Database-setup].  Then, before running the Links program, initialize the database by running the `factorial.sql` script, by doing something like this:
+
+```
+psql -d links -f factorial.sql
+```
+
+You should then be able to run Links using the same configuration file you used to test the database connection, for example:
+
+```
+linx --config=config factorial.links
+```
+
+This program exercises (simple) database querying using Links's support for mapping comprehension syntax to queries.  (This capability is a form of "language-integrated query", analogous to Microsoft's LINQ).
+
+The main page is a simple form (constructed by function `request`) that accepts an integer, say 5.  On submission, the `response` function is called with the integer, and replaces the document content with the results of a database query that pulls in all of the rows where `i` is less than or equal to the number, as a table showing the `i` and `f` values.  This is done by the `lookupFactorials` function.
+
+Because it involves several new features, we'll go through this function line by line.  The first line creates a reference to the database `links`, and binds it to variable `db`.  (It is possible to refer to several databases from a single Links program, but writing a query that refers to tables in more than one database results in a run-time error.)
+
+```
+ var db = database "links";
+```
+
+The next line creates a reference to the `factorials` table, which was created by the `factorial.sql` script run earlier:
+```
+ var factorials = table "factorials" with (i : Int, f : String) from db;
+```
+The table reference specifies the names and (Links) types of the table fields, and the database `db` where the table lives.
+
+Finally, the `query` expression runs a query (defined using a comprehension):
+```
+ query {
+   for (row <-- factorials)
+    where (row.i <= n)
+    orderby (row.i)
+     [(i=row.i, f=row.f)]
+}
+```
+The `for` line says that the query will consider each row in the `factorials` table.  The `where` line constrains attention to those rows whose `i` field is `<= n`.  The `orderby` line sorts the rows by the `i` field.  The last line says that for each iteration of the query we return a new row `[(i=row.i, f=row.f)]`.  (It would be equivalent to just return `[row]`.)
+
+One important, but perhaps subtle, difference compared to the comprehension we used in the `todo` list (previous lesson) is that in the line `for (row <-- factorials)`, we use a long arrow `<--`.  The comprehension syntax `for (x <- xs)` with the short arrow is intended for use when `xs` is a list, not a table reference; for a table reference `t` we use the long arrow.  If you get these mixed up, you will get a type error complaining that a list was provided where a table reference was expected, or vice versa.
+
+This query will generate a single SQL query.  Links can do many things that a SQL database cannot do, such as printing to the console, or evaluating a recursive function.  Using the `query` keyword means that Links will check that the code inside the braces `{...}` can be performed on the database; if this is not the case (for example due to printing or recursive function calls) then Links will raise a compile-time type error.  If the query keyword is omitted, then Links will do its best to turn comprehensions into queries, but may fail; that may mean that the query runs very inefficiently, for example by loading all of the data from a table into memory and running the query there.  In general, if you expect a part of the program to be performed on the database, enclose it with `query` so that Links will check this.
+
+# Exercises
+
+1.  What happens if you add a `print` statement or call a recursive function in the middle of a query?  What happens if you do this after removing the `query{...}` surrounding the query code?
+
+2.  Modify the query to return just one row, the row matching the parameter `n`, or to return all rows whose factorial value is larger than `n`.
