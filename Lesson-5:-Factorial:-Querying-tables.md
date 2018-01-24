@@ -58,7 +58,7 @@ fun main() {
 main()
 ```
 
-Before running this example, make sure that you are able to connect to a Postgres database using Links, by following (these instructions)[https://github.com/links-lang/links/wiki/Database-setup].  Then, before running the Links program, initialize the database by running the `factorial.sql` script, by doing something like this:
+Before running this example, make sure that you are able to connect to a Postgres database using Links, by following [these instructions](https://github.com/links-lang/links/wiki/Database-setup).  Then, before running the Links program, initialize the database by running the `factorial.sql` script, by doing something like this:
 
 ```
 psql -d links -f factorial.sql
