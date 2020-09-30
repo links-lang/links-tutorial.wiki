@@ -57,18 +57,9 @@ fun main() {
 
 main()
 ```
+## Database setup
 
-Before running this example, make sure that you are able to connect to a Postgres database using Links, by following [these instructions](https://github.com/links-lang/links/wiki/Database-setup).  Then, before running the Links program, initialize the database by running the `factorial.sql` script, by doing something like this:
-
-```
-psql -d links -f factorial.sql
-```
-
-You should then be able to run Links using the same configuration file you used to test the database connection, for example:
-
-```
-linx --config=config factorial.links
-```
+See the [README](https://github.com/links-lang/links-tutorial/tree/master/5_factorial) for information regarding database setup for this example.
 
 ## Overview 
 This program exercises (simple) database querying using Links's support for mapping comprehension syntax to queries.  (This capability is a form of "language-integrated query", analogous to Microsoft's LINQ).
