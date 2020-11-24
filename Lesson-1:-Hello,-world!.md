@@ -25,7 +25,7 @@ The `mainPage` function defines what to do to render the main page of the progra
 
 The body of the function defines the return value.  In Links, the body of a function is evaluated to a value, which is returned.  In this case, the return value is a *page*, defined using the `page` keyword.  Pages can be defined using XML literals; for example, here we write `<html>` and `<body>` tags, then `<h1>Hello world!</h1>`, then the appropriate closing tags.  The difference between a page and an XML value is that a page has additional structure needed for Links to render the page as the result of a web request (for example to handle any forms embedded in the page).  
 
-The `main` function calls `addRoute` to install the `mainPage` handler as the default response to any HTTP request, and `startServer()` starts the Links web server.
+The `main` function calls `addRoute` to install the `mainPage` handler as the default response to any HTTP request, and `servePages()` starts the Links web server.
 
 To run this example, type the following (from within directory 1_hello):
 
