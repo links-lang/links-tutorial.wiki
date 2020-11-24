@@ -55,7 +55,7 @@ linx --config=config todo_db.links
 
 This example program is superficially similar to lesson 4's TODO list.  However, instead of storing the TODO list in a list value on the client, this program stores it in the database.  So, there are two important differences:
 
-* Todo list items are persistent in the database and will survive if the Links program terminates and is restarted.  (By the same toke, they could also be accessed through the database interactive interface or by other applications with access to the database.)
+* Todo list items are persistent in the database and will survive if the Links program terminates and is restarted.  (By the same token, they could also be accessed through the database interactive interface or by other applications with access to the database.)
 * Todo list items are centralized and different copies of the todo list program running in different browser windows can see the same data.
 
 The user interface for this version of the TODO list program is the same as before, so we won't explain it again.  The main differences are in how the list is displayed and changed.
@@ -101,4 +101,4 @@ _Currently this results in gobbledegook if the page is visited or if add or remo
 
 _If a key constraint is added, then at most one row with a given name will be allowed.  Attempting to add such a duplicate todo list item will result in a Links run-time error.  This could be handled more smoothly by checking whether a todo list item already exists in the table before trying to add it.  Links doesn't currently provide a way to recover from such errors._
 
-5.  This version of the TODO list uses `l:action` to handle the form responses by POSTing to the server.  Some server communication is unavoidable because we need to get data from teh database, or update the database, but it should be possible to rewrite this program to use `l:onsubmit` to avoid completely rebuilding the page whenever the a button is clicked, using a similar approach to the client-side form in lessons 3 or 5.  Modify `todo_db.links` to work this way.
+5.  This version of the TODO list uses `l:action` to handle the form responses by POSTing to the server.  Some server communication is unavoidable because we need to get data from the database, or update the database, but it should be possible to rewrite this program to use `l:onsubmit` to avoid completely rebuilding the page whenever the a button is clicked, using a similar approach to the client-side form in lessons 3 or 5.  Modify `todo_db.links` to work this way.
