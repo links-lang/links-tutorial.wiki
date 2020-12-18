@@ -65,7 +65,7 @@ _No, the different windows have independent todo lists.  We will show how to cre
 
 3.  What happens if you add multiple identical items to the todo list?  What happens if you try to remove one of them?  How could we change this behavior?
 
-_Adding multiple items results in a todo list with repeated elements.  If one of them is deleted, the others are too.  Maybe the `remove` function could remove items based on their position, and the remove buttons could use item positions instead of their names when calling `remove`._
+_Adding multiple items results in a todo list with repeated elements.  If one of them is deleted, the first occurrence of that item is removed (regardless of whether it was the item selected). The remove function can be modified to remove every occurrence of an item but this is not a desirable solution either.  Maybe the `remove` function could remove items based on their position, and the remove buttons could use item positions instead of their names when calling `remove`._
 
 4.  Links's comprehension syntax allows for `where` clauses, as follows:
 
